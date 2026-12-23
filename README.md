@@ -18,7 +18,7 @@ Struct example:
 ``` Rust
 use look_inside::LookInside;
 
-#[Derive(LookInside)]
+#[derive(LookInside)]
 struct MyStruct {
     oneThing: u8,
     twoThing: String,
@@ -31,7 +31,7 @@ Enum example:
 ``` Rust
 use look_inside::LookInside;
 
-#[Derive(LookInside)]
+#[derive(LookInside)]
 enum MyEnum {
     variantOne(u8),
     variantTwo(u16),
@@ -44,7 +44,7 @@ Union example:
 ``` Rust
 use look_inside::LookInside;
 
-#[Derive(LookInside)]
+#[derive(LookInside)]
 union MyUnion {
     aU8: u8,
     aU16: u16,
