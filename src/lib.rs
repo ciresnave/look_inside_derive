@@ -14,4 +14,4 @@ pub fn look_inside(input: TokenStream) -> TokenStream {
 /// Checks that the README examples fail to build, as they say.
 #[cfg(doctest)]
 #[doc = include_str!("../README.md")]
-pub struct ReadmeDoctests;
+struct ReadmeDoctests;
