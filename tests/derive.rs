@@ -19,7 +19,8 @@ fn the_build_fails_and_prints_the_tree_of_each_type() {
         "use look_inside_derive::LookInside;\n\
          #[derive(LookInside)]\nstruct MyStruct { one_thing: u8 }\n\
          #[derive(LookInside)]\nenum MyEnum { VariantOne(u8) }\n\
-         #[derive(LookInside)]\nunion MyUnion { a_u16: u16 }\n",
+         #[derive(LookInside)]\nunion MyUnion { a_u16: u16 }\n\
+         #[derive(LookInside)]\n#[repr(C)]\nstruct Probe<'a, T> { borrowed: &'a T, boxed: Box<dyn Fn()> }\n",
     )
     .unwrap();
 
@@ -44,6 +45,12 @@ fn the_build_fails_and_prints_the_tree_of_each_type() {
         "\"MyUnion\"",
         "\"a_u16\"",
         "Data::Union",
+        "\"Probe\"",
+        "Lifetime",
+        "\"repr\"",
+        "\"Box\"",
+        // Pretty-printed: one member to a line.
+        "DeriveInput {\n",
     ] {
         assert!(printed.contains(expected), "missing {expected}:\n{printed}");
     }
