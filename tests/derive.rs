@@ -20,7 +20,9 @@ fn the_build_fails_and_prints_the_tree_of_each_type() {
          #[derive(LookInside)]\nstruct MyStruct { one_thing: u8 }\n\
          #[derive(LookInside)]\nenum MyEnum { VariantOne(u8) }\n\
          #[derive(LookInside)]\nunion MyUnion { a_u16: u16 }\n\
-         #[derive(LookInside)]\n#[repr(C)]\nstruct Probe<'a, T> { borrowed: &'a T, boxed: Box<dyn Fn()> }\n",
+         #[derive(LookInside)]\n#[repr(C)]\nstruct Probe<'a, T> { borrowed: &'a T, boxed: Box<dyn Fn()> }\n\
+         type Hidden = u64;\n\
+         #[derive(LookInside)]\nstruct UsesAlias(Hidden);\n",
     )
     .unwrap();
 
@@ -33,6 +35,7 @@ fn the_build_fails_and_prints_the_tree_of_each_type() {
     let printed = String::from_utf8_lossy(&output.stderr);
 
     assert!(!output.status.success(), "{printed}");
+    assert!(!printed.contains("\"u64\""), "{printed}");
     for expected in [
         "proc-macro derive panicked",
         "DeriveInput {",
@@ -49,6 +52,8 @@ fn the_build_fails_and_prints_the_tree_of_each_type() {
         "Lifetime",
         "\"repr\"",
         "\"Box\"",
+        // An alias is shown as written, not as what it stands for.
+        "\"Hidden\"",
         // Pretty-printed: one member to a line.
         "DeriveInput {\n",
     ] {
