@@ -4,19 +4,21 @@ Did you ever wonder how Rust sees your data type?
 
 Now you can find out with one simple derive macro...
 
-But first, you need to add the look_inside crate to your dependencies in Cargo.toml:
+But first, you need to add this crate to your dependencies in Cargo.toml:
 
-``` TOML
+```toml
 [dependencies]
-look_inside = "0.1"
+look_inside_derive = "0.2"
 ```
 
-Then you simply derive `LookInside` on struct `struct`, `enum`, or `union` and compile.  `LookInside` will panic during compile and show you the full abstract syntax tree it breaks down into.  Want to know the AST for a type other than a `struct`, `enum`, or `union`?  No problem.  Use your type in a `struct`, `enum`, or `union`.
+Then you simply derive `LookInside` on a `struct`, `enum`, or `union` and compile.  The build (`cargo build` or `cargo check`) fails on purpose: `LookInside` panics while compiling, and the error shows the `syn` syntax tree of your type.  Remove the derive when you have read it.  The error message holds a pretty-printed [`syn::DeriveInput`](https://docs.rs/syn/3/syn/struct.DeriveInput.html) (syn 3).  To see how another type is written, make it a field, as in `struct Probe(Box<dyn Fn()>);`, and look under `ty`; you see it as written, not that type's own definition.
+
+The [look_inside](https://crates.io/crates/look_inside) crate re-exports this derive as `look_inside::LookInside`; depend on either one.  Generics, lifetimes and attributes are allowed.  This crate needs Rust 1.71 or newer.
 
 Struct example:
 
-``` Rust
-use look_inside::LookInside;
+```rust,compile_fail
+use look_inside_derive::LookInside;
 
 #[derive(LookInside)]
 struct MyStruct {
@@ -28,27 +30,27 @@ struct MyStruct {
 
 Enum example:
 
-``` Rust
-use look_inside::LookInside;
+```rust,compile_fail
+use look_inside_derive::LookInside;
 
 #[derive(LookInside)]
 enum MyEnum {
     variantOne(u8),
     variantTwo(u16),
-    variantThree(MyStruct)
+    variantThree(u32),
 }
 ```
 
 Union example:
 
-``` Rust
-use look_inside::LookInside;
+```rust,compile_fail
+use look_inside_derive::LookInside;
 
 #[derive(LookInside)]
 union MyUnion {
     aU8: u8,
     aU16: u16,
-    myStruct: MyStruct,
+    aU32: u32,
 }
 ```
 

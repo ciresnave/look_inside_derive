@@ -1,3 +1,5 @@
+//! See the README: the `LookInside` derive fails the build and prints your type's syntax tree.
+
 use proc_macro::TokenStream;
 use syn::{parse_macro_input, DeriveInput};
 
@@ -8,3 +10,8 @@ pub fn look_inside(input: TokenStream) -> TokenStream {
 
     panic!("{:#?}", input);
 }
+
+/// Checks that the README examples fail to build, as they say.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
