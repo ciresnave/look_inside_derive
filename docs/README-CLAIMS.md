@@ -13,11 +13,12 @@ One hand break at a time (not cargo-mutants): did the named test fail?
 | Test | Failed | Break |
 | --- | --- | --- |
 | `the_build_fails_and_prints_the_tree_of_each_type` | yes | not pretty-printed |
+| `each_readme_example_fails_only_because_of_the_derive` | yes | an example loses its `use` line |
+| `the_readme_asks_for_this_version` | yes | the snippet asks for 0.1 |
 
 Not covered by those counts:
 
 - That the `look_inside` crate re-exports this derive: nothing in this repository tests it.
 - That `cargo build` fails: the test runs `cargo check` only.
-- The `look_inside_derive = "0.2"` snippet: nothing compares it with `Cargo.toml`.
-- The three README examples are `compile_fail` doc tests, which pass on any compile error, and no
-  deliberate break is recorded for them.
+- The three README examples are also `compile_fail` doc tests, which pass on any compile error;
+  `each_readme_example_fails_only_because_of_the_derive` is the test that reads the error.
